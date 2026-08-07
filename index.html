@@ -751,4 +751,2266 @@ function addCart(product){
 
     </div>
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Sajgore | Online Shopping</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    background:#f5f5f5;
+    color:#222;
+}
+
+/* HEADER */
+header{
+    background:#ffffff;
+    position:sticky;
+    top:0;
+    z-index:1000;
+    box-shadow:0 2px 8px rgba(0,0,0,.08);
+}
+
+.top{
+    max-width:1200px;
+    margin:auto;
+    padding:15px 20px;
+    display:flex;
+    align-items:center;
+    gap:25px;
+}
+
+.logo{
+    font-size:30px;
+    font-weight:bold;
+    color:#e63946;
+}
+
+.search{
+    flex:1;
+    display:flex;
+}
+
+.search input{
+    width:100%;
+    padding:13px 15px;
+    border:1px solid #ddd;
+    border-radius:7px 0 0 7px;
+    outline:none;
+    font-size:15px;
+}
+
+.search button{
+    border:0;
+    padding:0 22px;
+    background:#e63946;
+    color:white;
+    cursor:pointer;
+    border-radius:0 7px 7px 0;
+}
+
+.cart{
+    font-size:18px;
+    cursor:pointer;
+    white-space:nowrap;
+}
+
+/* NAV */
+.nav{
+    background:#222;
+}
+
+.nav-inner{
+    max-width:1200px;
+    margin:auto;
+    display:flex;
+    overflow:auto;
+}
+
+.nav a{
+    color:white;
+    text-decoration:none;
+    padding:13px 18px;
+    white-space:nowrap;
+}
+
+.nav a:hover{
+    background:#e63946;
+}
+
+/* HERO */
+.hero{
+    max-width:1200px;
+    margin:20px auto;
+    padding:60px 30px;
+    border-radius:12px;
+    background:linear-gradient(120deg,#111,#444);
+    color:white;
+}
+
+.hero h1{
+    font-size:48px;
+    margin-bottom:15px;
+}
+
+.hero h1 span{
+    color:#ffca3a;
+}
+
+.hero p{
+    font-size:19px;
+    max-width:600px;
+    margin-bottom:25px;
+}
+
+.shop-btn{
+    display:inline-block;
+    background:#e63946;
+    color:white;
+    padding:14px 28px;
+    text-decoration:none;
+    border-radius:7px;
+    font-weight:bold;
+}
+
+/* CONTAINER */
+.container{
+    max-width:1200px;
+    margin:auto;
+    padding:20px;
+}
+
+.title{
+    font-size:28px;
+    margin:25px 0 18px;
+}
+
+/* CATEGORIES */
+.categories{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(130px,1fr));
+    gap:15px;
+}
+
+.category{
+    background:white;
+    padding:25px 10px;
+    text-align:center;
+    border-radius:10px;
+    cursor:pointer;
+    box-shadow:0 2px 7px rgba(0,0,0,.07);
+}
+
+.category:hover{
+    transform:translateY(-3px);
+}
+
+.category .icon{
+    font-size:38px;
+    margin-bottom:10px;
+}
+
+/* PRODUCTS */
+.products{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:18px;
+}
+
+.product{
+    background:white;
+    border-radius:10px;
+    overflow:hidden;
+    box-shadow:0 2px 8px rgba(0,0,0,.08);
+    transition:.2s;
+}
+
+.product:hover{
+    transform:translateY(-4px);
+}
+
+.product-img{
+    height:220px;
+    background:#eee;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:75px;
+}
+
+.product-info{
+    padding:15px;
+}
+
+.product-info h3{
+    font-size:17px;
+    margin-bottom:8px;
+}
+
+.rating{
+    color:#f5a623;
+    margin-bottom:8px;
+}
+
+.price{
+    font-size:22px;
+    font-weight:bold;
+    color:#e63946;
+}
+
+.old-price{
+    color:#999;
+    text-decoration:line-through;
+    font-size:14px;
+    margin-left:7px;
+}
+
+.buy{
+    width:100%;
+    margin-top:12px;
+    padding:11px;
+    border:0;
+    border-radius:6px;
+    background:#e63946;
+    color:white;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+.buy:hover{
+    background:#c92f3b;
+}
+
+/* FEATURES */
+.features{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:15px;
+    margin:35px 0;
+}
+
+.feature{
+    background:white;
+    padding:22px;
+    text-align:center;
+    border-radius:8px;
+}
+
+.feature h3{
+    margin:8px 0;
+}
+
+/* FOOTER */
+footer{
+    background:#222;
+    color:white;
+    margin-top:40px;
+    padding:40px 20px;
+}
+
+.footer-inner{
+    max-width:1200px;
+    margin:auto;
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:30px;
+}
+
+footer h3{
+    margin-bottom:15px;
+}
+
+footer p{
+    color:#ccc;
+    margin:7px 0;
+}
+
+.copy{
+    text-align:center;
+    border-top:1px solid #444;
+    margin-top:30px;
+    padding-top:20px;
+    color:#aaa;
+}
+
+/* MOBILE */
+@media(max-width:800px){
+
+    .top{
+        flex-wrap:wrap;
+    }
+
+    .logo{
+        font-size:25px;
+    }
+
+    .search{
+        order:3;
+        width:100%;
+        flex-basis:100%;
+    }
+
+    .hero h1{
+        font-size:35px;
+    }
+
+    .products{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+    .features{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+    .footer-inner{
+        grid-template-columns:1fr;
+    }
+}
+
+@media(max-width:480px){
+
+    .products{
+        grid-template-columns:1fr;
+    }
+
+    .hero{
+        margin:10px;
+    }
+
+    .container{
+        padding:12px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+
+<header>
+
+<div class="top">
+
+<div class="logo">Sajgore</div>
+
+<div class="search">
+<input type="text" placeholder="Search for products...">
+<button>🔍 Search</button>
 </div>
+
+<div class="cart">
+🛒 Cart (<span id="cartCount">0</span>)
+</div>
+
+</div>
+
+<div class="nav">
+
+<div class="nav-inner">
+
+<a href="#">Home</a>
+<a href="#categories">Categories</a>
+<a href="#clothing">Clothing</a>
+<a href="#electronics">Electronics</a>
+<a href="#deals">Deals</a>
+<a href="#contact">Contact</a>
+
+</div>
+
+</div>
+
+</header>
+
+
+<!-- HERO -->
+
+<section class="hero">
+
+<h1>Shop Everything at <span>Sajgore</span></h1>
+
+<p>
+Fashion, clothing, lingerie, electronics and everyday products
+—all in one place.
+</p>
+
+<a href="#products" class="shop-btn">Shop Now →</a>
+
+</section>
+
+
+<div class="container">
+
+
+<!-- CATEGORIES -->
+
+<h2 class="title" id="categories">Popular Categories</h2>
+
+<div class="categories">
+
+<div class="category">
+<div class="icon">👕</div>
+<h3>T-Shirts</h3>
+</div>
+
+<div class="category">
+<div class="icon">👔</div>
+<h3>Polo Shirts</h3>
+</div>
+
+<div class="category">
+<div class="icon">👙</div>
+<h3>Bra</h3>
+</div>
+
+<div class="category">
+<div class="icon">🩲</div>
+<h3>Panties</h3>
+</div>
+
+<div class="category">
+<div class="icon">👗</div>
+<h3>Fashion</h3>
+</div>
+
+<div class="category">
+<div class="icon">🔌</div>
+<h3>Electronics</h3>
+</div>
+
+<div class="category">
+<div class="icon">👟</div>
+<h3>Shoes</h3>
+</div>
+
+<div class="category">
+<div class="icon">👜</div>
+<h3>Bags</h3>
+</div>
+
+</div>
+
+
+<!-- FLASH SALE -->
+
+<h2 class="title" id="deals">🔥 Flash Sale</h2>
+
+<div class="products" id="products">
+
+
+<div class="product">
+
+<div class="product-img">👕</div>
+
+<div class="product-info">
+
+<h3>Premium Cotton T-Shirt</h3>
+
+<div class="rating">★★★★★</div>
+
+<span class="price">৳499</span>
+<span class="old-price">৳799</span>
+
+<button class="buy" onclick="addCart('Premium Cotton T-Shirt')">
+Add to Cart
+</button>
+
+</div>
+</div>
+
+
+<div class="product">
+
+<div class="product-img">👔</div>
+
+<div class="product-info">
+
+<h3>Classic Polo Shirt</h3>
+
+<div class="rating">★★★★★</div>
+
+<span class="price">৳699</span>
+<span class="old-price">৳999</span>
+
+<button class="buy" onclick="addCart('Classic Polo Shirt')">
+Add to Cart
+</button>
+
+</div>
+</div>
+
+
+<div class="product">
+
+<div class="product-img">👙</div>
+
+<div class="product-info">
+
+<h3>Comfort Bra</h3>
+
+<div class="rating">★★★★☆</div>
+
+<span class="price">৳599</span>
+<span class="old-price">৳850</span>
+
+<button class="buy" onclick="addCart('Comfort Bra')">
+Add to Cart
+</button>
+
+</div>
+</div>
+
+
+<div class="product">
+
+<div class="product-img">🩲</div>
+
+<div class="product-info">
+
+<h3>Women's Panty</h3>
+
+<div class="rating">★★★★★</div>
+
+<span class="price">৳299</span>
+<span class="old-price">৳450</span>
+
+<button class="buy" onclick="addCart('Women Panty')">
+Add to Cart
+</button>
+
+</div>
+</div>
+
+
+</div>
+
+
+<!-- CLOTHING -->
+
+<h2 class="title" id="clothing">👕 Clothing Collection</h2>
+
+<div class="products">
+
+<div class="product">
+<div class="product-img">👕</div>
+<div class="product-info">
+<h3>Men's T-Shirt</h3>
+<div class="rating">★★★★★</div>
+<span class="price">৳550</span>
+<button class="buy" onclick="addCart('Mens T-Shirt')">Add to Cart</button>
+</div>
+</div>
+
+<div class="product">
+<div class="product-img">👔</div>
+<div class="product-info">
+<h3>Men's Polo Shirt</h3>
+<div class="rating">★★★★★</div>
+<span class="price">৳750</span>
+<button class="buy" onclick="addCart('Mens Polo Shirt')">Add to Cart</button>
+</div>
+</div>
+
+<div class="product">
+<div class="product-img">👗</div>
+<div class="product-info">
+<h3>Women's Fashion Dress</h3>
+<div class="rating">★★★★☆</div>
+<span class="price">৳1,199</span>
+<button class="buy" onclick="addCart('Womens Fashion Dress')">Add to Cart</button>
+</div>
+</div>
+
+<div class="product">
+<div class="product-img">🧥</div>
+<div class="product-info">
+<h3>Casual Jacket</h3>
+<div class="rating">★★★★★</div>
+<span class="price">৳1,499</span>
+<button class="buy" onclick="addCart('Casual Jacket')">Add to Cart</button>
+</div>
+</div>
+
+</div>
+
+
+<!-- ELECTRONICS -->
+
+<h2 class="title" id="electronics">🔌 Electronics</h2>
+
+<div class="products">
+
+<div class="product">
+<div class="product-img">🎧</div>
+<div class="product-info">
+<h3>Wireless Headphone</h3>
+<div class="rating">★★★★★</div>
+<span class="price">৳1,299</span>
+<button class="buy" onclick="addCart('Wireless Headphone')">Add to Cart</button>
+</div>
+</div>
+
+<div class="product">
+<div class="product-img">🔌</div>
+<div class="product-info">
+<h3>Fast Charger</h3>
+<div class="rating">★★★★☆</div>
+<span class="price">৳599</span>
+<button class="buy" onclick="addCart('Fast Charger')">Add to Cart</button>
+</div>
+</div>
+
+<div class="product">
+<div class="product-img">⌚</div>
+<div class="product-info">
+<h3>Smart Watch</h3>
+<div class="rating">★★★★★</div>
+<span class="price">৳1,999</span>
+<button class="buy" onclick="addCart('Smart Watch')">Add to Cart</button>
+</div>
+</div>
+
+<div class="product">
+<div class="product-img">🔊</div>
+<div class="product-info">
+<h3>Bluetooth Speaker</h3>
+<div class="rating">★★★★★</div>
+<span class="price">৳899</span>
+<button class="buy" onclick="addCart('Bluetooth Speaker')">Add to Cart</button>
+</div>
+</div>
+
+</div>
+
+
+<!-- FEATURES -->
+
+<div class="features">
+
+<div class="feature">
+<div>🚚</div>
+<h3>Fast Delivery</h3>
+<p>Delivery across Bangladesh</p>
+</div>
+
+<div class="feature">
+<div>💵</div>
+<h3>Cash on Delivery</h3>
+<p>Pay when you receive</p>
+</div>
+
+<div class="feature">
+<div>🔒</div>
+<h3>Secure Shopping</h3>
+<p>Safe & trusted shopping</p>
+</div>
+
+<div class="feature">
+<div>📞</div>
+<h3>Customer Support</h3>
+<p>We're here to help</p>
+</div>
+
+</div>
+
+</div>
+
+
+<!-- FOOTER -->
+
+<footer id="contact">
+
+<div class="footer-inner">
+
+<div>
+<h3>Sajgore</h3>
+<p>Your everyday online shopping destination.</p>
+</div>
+
+<div>
+<h3>Customer Service</h3>
+<p>Contact Us</p>
+<p>Delivery Information</p>
+<p>Return Policy</p>
+</div>
+
+<div>
+<h3>Contact</h3>
+<p>📱 +880 1XXXXXXXXX</p>
+<p>📧 support@sajgore.com</p>
+<p>📍 Bangladesh</p>
+</div>
+
+</div>
+
+<div class="copy">
+© 2026 Sajgore. All Rights Reserved.
+</div>
+
+</footer>
+
+
+<script>
+
+let cartCount = 0;
+
+function addCart(product){
+
+    cartCount++;
+
+    document.getElementById("cartCount").innerText = cartCount;
+
+    alert(product + " added to cart!");
+}
+
+</script>
+
+</body>
+</html>
+<div class="product">
+
+    <div class="product-img">👕</div>
+
+    <div class="product-info">
+
+        <h3>Men's T-Shirt</h3>
+
+        <p>
+            100% cotton comfortable men's T-shirt.
+        </p>
+
+        <p><strong>Color:</strong> Black</p>
+
+        <p><strong>Size:</strong> M, L, XL</p>
+
+        <div class="rating">★★★★★</div>
+
+        <span class="price">৳99</span>
+        <span class="old-price">৳799</span>
+
+        <button class="buy" onclick="addCart('Men\\'s T-Shirt')">
+            Add to Cart
+        </button>
+
+    </div>
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Sajgore | Online Shopping</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    background:#f5f5f5;
+    color:#222;
+}
+
+/* HEADER */
+header{
+    background:#ffffff;
+    position:sticky;
+    top:0;
+    z-index:1000;
+    box-shadow:0 2px 8px rgba(0,0,0,.08);
+}
+
+.top{
+    max-width:1200px;
+    margin:auto;
+    padding:15px 20px;
+    display:flex;
+    align-items:center;
+    gap:25px;
+}
+
+.logo{
+    font-size:30px;
+    font-weight:bold;
+    color:#e63946;
+}
+
+.search{
+    flex:1;
+    display:flex;
+}
+
+.search input{
+    width:100%;
+    padding:13px 15px;
+    border:1px solid #ddd;
+    border-radius:7px 0 0 7px;
+    outline:none;
+    font-size:15px;
+}
+
+.search button{
+    border:0;
+    padding:0 22px;
+    background:#e63946;
+    color:white;
+    cursor:pointer;
+    border-radius:0 7px 7px 0;
+}
+
+.cart{
+    font-size:18px;
+    cursor:pointer;
+    white-space:nowrap;
+}
+
+/* NAV */
+.nav{
+    background:#222;
+}
+
+.nav-inner{
+    max-width:1200px;
+    margin:auto;
+    display:flex;
+    overflow:auto;
+}
+
+.nav a{
+    color:white;
+    text-decoration:none;
+    padding:13px 18px;
+    white-space:nowrap;
+}
+
+.nav a:hover{
+    background:#e63946;
+}
+
+/* HERO */
+.hero{
+    max-width:1200px;
+    margin:20px auto;
+    padding:60px 30px;
+    border-radius:12px;
+    background:linear-gradient(120deg,#111,#444);
+    color:white;
+}
+
+.hero h1{
+    font-size:48px;
+    margin-bottom:15px;
+}
+
+.hero h1 span{
+    color:#ffca3a;
+}
+
+.hero p{
+    font-size:19px;
+    max-width:600px;
+    margin-bottom:25px;
+}
+
+.shop-btn{
+    display:inline-block;
+    background:#e63946;
+    color:white;
+    padding:14px 28px;
+    text-decoration:none;
+    border-radius:7px;
+    font-weight:bold;
+}
+
+/* CONTAINER */
+.container{
+    max-width:1200px;
+    margin:auto;
+    padding:20px;
+}
+
+.title{
+    font-size:28px;
+    margin:25px 0 18px;
+}
+
+/* CATEGORIES */
+.categories{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(130px,1fr));
+    gap:15px;
+}
+
+.category{
+    background:white;
+    padding:25px 10px;
+    text-align:center;
+    border-radius:10px;
+    cursor:pointer;
+    box-shadow:0 2px 7px rgba(0,0,0,.07);
+}
+
+.category:hover{
+    transform:translateY(-3px);
+}
+
+.category .icon{
+    font-size:38px;
+    margin-bottom:10px;
+}
+
+/* PRODUCTS */
+.products{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:18px;
+}
+
+.product{
+    background:white;
+    border-radius:10px;
+    overflow:hidden;
+    box-shadow:0 2px 8px rgba(0,0,0,.08);
+    transition:.2s;
+}
+
+.product:hover{
+    transform:translateY(-4px);
+}
+
+.product-img{
+    height:220px;
+    background:#eee;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:75px;
+}
+
+.product-info{
+    padding:15px;
+}
+
+.product-info h3{
+    font-size:17px;
+    margin-bottom:8px;
+}
+
+.rating{
+    color:#f5a623;
+    margin-bottom:8px;
+}
+
+.price{
+    font-size:22px;
+    font-weight:bold;
+    color:#e63946;
+}
+
+.old-price{
+    color:#999;
+    text-decoration:line-through;
+    font-size:14px;
+    margin-left:7px;
+}
+
+.buy{
+    width:100%;
+    margin-top:12px;
+    padding:11px;
+    border:0;
+    border-radius:6px;
+    background:#e63946;
+    color:white;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+.buy:hover{
+    background:#c92f3b;
+}
+
+/* FEATURES */
+.features{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:15px;
+    margin:35px 0;
+}
+
+.feature{
+    background:white;
+    padding:22px;
+    text-align:center;
+    border-radius:8px;
+}
+
+.feature h3{
+    margin:8px 0;
+}
+
+/* FOOTER */
+footer{
+    background:#222;
+    color:white;
+    margin-top:40px;
+    padding:40px 20px;
+}
+
+.footer-inner{
+    max-width:1200px;
+    margin:auto;
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:30px;
+}
+
+footer h3{
+    margin-bottom:15px;
+}
+
+footer p{
+    color:#ccc;
+    margin:7px 0;
+}
+
+.copy{
+    text-align:center;
+    border-top:1px solid #444;
+    margin-top:30px;
+    padding-top:20px;
+    color:#aaa;
+}
+
+/* MOBILE */
+@media(max-width:800px){
+
+    .top{
+        flex-wrap:wrap;
+    }
+
+    .logo{
+        font-size:25px;
+    }
+
+    .search{
+        order:3;
+        width:100%;
+        flex-basis:100%;
+    }
+
+    .hero h1{
+        font-size:35px;
+    }
+
+    .products{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+    .features{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+    .footer-inner{
+        grid-template-columns:1fr;
+    }
+}
+
+@media(max-width:480px){
+
+    .products{
+        grid-template-columns:1fr;
+    }
+
+    .hero{
+        margin:10px;
+    }
+
+    .container{
+        padding:12px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+
+<header>
+
+<div class="top">
+
+<div class="logo">Sajgore</div>
+
+<div class="search">
+<input type="text" placeholder="Search for products...">
+<button>🔍 Search</button>
+</div>
+
+<div class="cart">
+🛒 Cart (<span id="cartCount">0</span>)
+</div>
+
+</div>
+
+<div class="nav">
+
+<div class="nav-inner">
+
+<a href="#">Home</a>
+<a href="#categories">Categories</a>
+<a href="#clothing">Clothing</a>
+<a href="#electronics">Electronics</a>
+<a href="#deals">Deals</a>
+<a href="#contact">Contact</a>
+
+</div>
+
+</div>
+
+</header>
+
+
+<!-- HERO -->
+
+<section class="hero">
+
+<h1>Shop Everything at <span>Sajgore</span></h1>
+
+<p>
+Fashion, clothing, lingerie, electronics and everyday products
+—all in one place.
+</p>
+
+<a href="#products" class="shop-btn">Shop Now →</a>
+
+</section>
+
+
+<div class="container">
+
+
+<!-- CATEGORIES -->
+
+<h2 class="title" id="categories">Popular Categories</h2>
+
+<div class="categories">
+
+<div class="category">
+<div class="icon">👕</div>
+<h3>T-Shirts</h3>
+</div>
+
+<div class="category">
+<div class="icon">👔</div>
+<h3>Polo Shirts</h3>
+</div>
+
+<div class="category">
+<div class="icon">👙</div>
+<h3>Bra</h3>
+</div>
+
+<div class="category">
+<div class="icon">🩲</div>
+<h3>Panties</h3>
+</div>
+
+<div class="category">
+<div class="icon">👗</div>
+<h3>Fashion</h3>
+</div>
+
+<div class="category">
+<div class="icon">🔌</div>
+<h3>Electronics</h3>
+</div>
+
+<div class="category">
+<div class="icon">👟</div>
+<h3>Shoes</h3>
+</div>
+
+<div class="category">
+<div class="icon">👜</div>
+<h3>Bags</h3>
+</div>
+
+</div>
+
+
+<!-- FLASH SALE -->
+
+<h2 class="title" id="deals">🔥 Flash Sale</h2>
+
+<div class="products" id="products">
+
+
+<div class="product">
+
+<div class="product-img">👕</div>
+
+<div class="product-info">
+
+<h3>Premium Cotton T-Shirt</h3>
+
+<div class="rating">★★★★★</div>
+
+<span class="price">৳499</span>
+<span class="old-price">৳799</span>
+
+<button class="buy" onclick="addCart('Premium Cotton T-Shirt')">
+Add to Cart
+</button>
+
+</div>
+</div>
+
+
+<div class="product">
+
+<div class="product-img">👔</div>
+
+<div class="product-info">
+
+<h3>Classic Polo Shirt</h3>
+
+<div class="rating">★★★★★</div>
+
+<span class="price">৳699</span>
+<span class="old-price">৳999</span>
+
+<button class="buy" onclick="addCart('Classic Polo Shirt')">
+Add to Cart
+</button>
+
+</div>
+</div>
+
+
+<div class="product">
+
+<div class="product-img">👙</div>
+
+<div class="product-info">
+
+<h3>Comfort Bra</h3>
+
+<div class="rating">★★★★☆</div>
+
+<span class="price">৳599</span>
+<span class="old-price">৳850</span>
+
+<button class="buy" onclick="addCart('Comfort Bra')">
+Add to Cart
+</button>
+
+</div>
+</div>
+
+
+<div class="product">
+
+<div class="product-img">🩲</div>
+
+<div class="product-info">
+
+<h3>Women's Panty</h3>
+
+<div class="rating">★★★★★</div>
+
+<span class="price">৳299</span>
+<span class="old-price">৳450</span>
+
+<button class="buy" onclick="addCart('Women Panty')">
+Add to Cart
+</button>
+
+</div>
+</div>
+
+
+</div>
+
+
+<!-- CLOTHING -->
+
+<h2 class="title" id="clothing">👕 Clothing Collection</h2>
+
+<div class="products">
+
+<div class="product">
+<div class="product-img">👕</div>
+<div class="product-info">
+<h3>Men's T-Shirt</h3>
+<div class="rating">★★★★★</div>
+<span class="price">৳550</span>
+<button class="buy" onclick="addCart('Mens T-Shirt')">Add to Cart</button>
+</div>
+</div>
+
+<div class="product">
+<div class="product-img">👔</div>
+<div class="product-info">
+<h3>Men's Polo Shirt</h3>
+<div class="rating">★★★★★</div>
+<span class="price">৳750</span>
+<button class="buy" onclick="addCart('Mens Polo Shirt')">Add to Cart</button>
+</div>
+</div>
+
+<div class="product">
+<div class="product-img">👗</div>
+<div class="product-info">
+<h3>Women's Fashion Dress</h3>
+<div class="rating">★★★★☆</div>
+<span class="price">৳1,199</span>
+<button class="buy" onclick="addCart('Womens Fashion Dress')">Add to Cart</button>
+</div>
+</div>
+
+<div class="product">
+<div class="product-img">🧥</div>
+<div class="product-info">
+<h3>Casual Jacket</h3>
+<div class="rating">★★★★★</div>
+<span class="price">৳1,499</span>
+<button class="buy" onclick="addCart('Casual Jacket')">Add to Cart</button>
+</div>
+</div>
+
+</div>
+
+
+<!-- ELECTRONICS -->
+
+<h2 class="title" id="electronics">🔌 Electronics</h2>
+
+<div class="products">
+
+<div class="product">
+<div class="product-img">🎧</div>
+<div class="product-info">
+<h3>Wireless Headphone</h3>
+<div class="rating">★★★★★</div>
+<span class="price">৳1,299</span>
+<button class="buy" onclick="addCart('Wireless Headphone')">Add to Cart</button>
+</div>
+</div>
+
+<div class="product">
+<div class="product-img">🔌</div>
+<div class="product-info">
+<h3>Fast Charger</h3>
+<div class="rating">★★★★☆</div>
+<span class="price">৳599</span>
+<button class="buy" onclick="addCart('Fast Charger')">Add to Cart</button>
+</div>
+</div>
+
+<div class="product">
+<div class="product-img">⌚</div>
+<div class="product-info">
+<h3>Smart Watch</h3>
+<div class="rating">★★★★★</div>
+<span class="price">৳1,999</span>
+<button class="buy" onclick="addCart('Smart Watch')">Add to Cart</button>
+</div>
+</div>
+
+<div class="product">
+<div class="product-img">🔊</div>
+<div class="product-info">
+<h3>Bluetooth Speaker</h3>
+<div class="rating">★★★★★</div>
+<span class="price">৳899</span>
+<button class="buy" onclick="addCart('Bluetooth Speaker')">Add to Cart</button>
+</div>
+</div>
+
+</div>
+
+
+<!-- FEATURES -->
+
+<div class="features">
+
+<div class="feature">
+<div>🚚</div>
+<h3>Fast Delivery</h3>
+<p>Delivery across Bangladesh</p>
+</div>
+
+<div class="feature">
+<div>💵</div>
+<h3>Cash on Delivery</h3>
+<p>Pay when you receive</p>
+</div>
+
+<div class="feature">
+<div>🔒</div>
+<h3>Secure Shopping</h3>
+<p>Safe & trusted shopping</p>
+</div>
+
+<div class="feature">
+<div>📞</div>
+<h3>Customer Support</h3>
+<p>We're here to help</p>
+</div>
+
+</div>
+
+</div>
+
+
+<!-- FOOTER -->
+
+<footer id="contact">
+
+<div class="footer-inner">
+
+<div>
+<h3>Sajgore</h3>
+<p>Your everyday online shopping destination.</p>
+</div>
+
+<div>
+<h3>Customer Service</h3>
+<p>Contact Us</p>
+<p>Delivery Information</p>
+<p>Return Policy</p>
+</div>
+
+<div>
+<h3>Contact</h3>
+<p>📱 +880 1XXXXXXXXX</p>
+<p>📧 support@sajgore.com</p>
+<p>📍 Bangladesh</p>
+</div>
+
+</div>
+
+<div class="copy">
+© 2026 Sajgore. All Rights Reserved.
+</div>
+
+</footer>
+
+
+<script>
+
+let cartCount = 0;
+
+function addCart(product){
+
+    cartCount++;
+
+    document.getElementById("cartCount").innerText = cartCount;
+
+    alert(product + " added to cart!");
+}
+
+</script>
+
+</body>
+</html>
+<div class="product">
+
+    <div class="product-img">👕</div>
+
+    <div class="product-info">
+
+        <h3>Men's T-Shirt</h3>
+
+        <p>
+            100% cotton comfortable men's T-shirt.
+        </p>
+
+        <p><strong>Color:</strong> Black</p>
+
+        <p><strong>Size:</strong> M, L, XL</p>
+
+        <div class="rating">★★★★★</div>
+
+        <span class="price">৳99</span>
+        <span class="old-price">৳799</span>
+
+        <button class="buy" onclick="addCart('Men\\'s T-Shirt')">
+            Add to Cart
+        </button>
+
+    </div>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Sajgore | Online Shopping</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+body{
+    background:#f5f5f5;
+    color:#222;
+}
+
+/* HEADER */
+header{
+    background:#ffffff;
+    position:sticky;
+    top:0;
+    z-index:1000;
+    box-shadow:0 2px 8px rgba(0,0,0,.08);
+}
+
+.top{
+    max-width:1200px;
+    margin:auto;
+    padding:15px 20px;
+    display:flex;
+    align-items:center;
+    gap:25px;
+}
+
+.logo{
+    font-size:30px;
+    font-weight:bold;
+    color:#e63946;
+}
+
+.search{
+    flex:1;
+    display:flex;
+}
+
+.search input{
+    width:100%;
+    padding:13px 15px;
+    border:1px solid #ddd;
+    border-radius:7px 0 0 7px;
+    outline:none;
+    font-size:15px;
+}
+
+.search button{
+    border:0;
+    padding:0 22px;
+    background:#e63946;
+    color:white;
+    cursor:pointer;
+    border-radius:0 7px 7px 0;
+}
+
+.cart{
+    font-size:18px;
+    cursor:pointer;
+    white-space:nowrap;
+}
+
+/* NAV */
+.nav{
+    background:#222;
+}
+
+.nav-inner{
+    max-width:1200px;
+    margin:auto;
+    display:flex;
+    overflow:auto;
+}
+
+.nav a{
+    color:white;
+    text-decoration:none;
+    padding:13px 18px;
+    white-space:nowrap;
+}
+
+.nav a:hover{
+    background:#e63946;
+}
+
+/* HERO */
+.hero{
+    max-width:1200px;
+    margin:20px auto;
+    padding:60px 30px;
+    border-radius:12px;
+    background:linear-gradient(120deg,#111,#444);
+    color:white;
+}
+
+.hero h1{
+    font-size:48px;
+    margin-bottom:15px;
+}
+
+.hero h1 span{
+    color:#ffca3a;
+}
+
+.hero p{
+    font-size:19px;
+    max-width:600px;
+    margin-bottom:25px;
+}
+
+.shop-btn{
+    display:inline-block;
+    background:#e63946;
+    color:white;
+    padding:14px 28px;
+    text-decoration:none;
+    border-radius:7px;
+    font-weight:bold;
+}
+
+/* CONTAINER */
+.container{
+    max-width:1200px;
+    margin:auto;
+    padding:20px;
+}
+
+.title{
+    font-size:28px;
+    margin:25px 0 18px;
+}
+
+/* CATEGORIES */
+.categories{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(130px,1fr));
+    gap:15px;
+}
+
+.category{
+    background:white;
+    padding:25px 10px;
+    text-align:center;
+    border-radius:10px;
+    cursor:pointer;
+    box-shadow:0 2px 7px rgba(0,0,0,.07);
+}
+
+.category:hover{
+    transform:translateY(-3px);
+}
+
+.category .icon{
+    font-size:38px;
+    margin-bottom:10px;
+}
+
+/* PRODUCTS */
+.products{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:18px;
+}
+
+.product{
+    background:white;
+    border-radius:10px;
+    overflow:hidden;
+    box-shadow:0 2px 8px rgba(0,0,0,.08);
+    transition:.2s;
+}
+
+.product:hover{
+    transform:translateY(-4px);
+}
+
+.product-img{
+    height:220px;
+    background:#eee;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:75px;
+}
+
+.product-info{
+    padding:15px;
+}
+
+.product-info h3{
+    font-size:17px;
+    margin-bottom:8px;
+}
+
+.rating{
+    color:#f5a623;
+    margin-bottom:8px;
+}
+
+.price{
+    font-size:22px;
+    font-weight:bold;
+    color:#e63946;
+}
+
+.old-price{
+    color:#999;
+    text-decoration:line-through;
+    font-size:14px;
+    margin-left:7px;
+}
+
+.buy{
+    width:100%;
+    margin-top:12px;
+    padding:11px;
+    border:0;
+    border-radius:6px;
+    background:#e63946;
+    color:white;
+    font-weight:bold;
+    cursor:pointer;
+}
+
+.buy:hover{
+    background:#c92f3b;
+}
+
+/* FEATURES */
+.features{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:15px;
+    margin:35px 0;
+}
+
+.feature{
+    background:white;
+    padding:22px;
+    text-align:center;
+    border-radius:8px;
+}
+
+.feature h3{
+    margin:8px 0;
+}
+
+/* FOOTER */
+footer{
+    background:#222;
+    color:white;
+    margin-top:40px;
+    padding:40px 20px;
+}
+
+.footer-inner{
+    max-width:1200px;
+    margin:auto;
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:30px;
+}
+
+footer h3{
+    margin-bottom:15px;
+}
+
+footer p{
+    color:#ccc;
+    margin:7px 0;
+}
+
+.copy{
+    text-align:center;
+    border-top:1px solid #444;
+    margin-top:30px;
+    padding-top:20px;
+    color:#aaa;
+}
+
+/* MOBILE */
+@media(max-width:800px){
+
+    .top{
+        flex-wrap:wrap;
+    }
+
+    .logo{
+        font-size:25px;
+    }
+
+    .search{
+        order:3;
+        width:100%;
+        flex-basis:100%;
+    }
+
+    .hero h1{
+        font-size:35px;
+    }
+
+    .products{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+    .features{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+    .footer-inner{
+        grid-template-columns:1fr;
+    }
+}
+
+@media(max-width:480px){
+
+    .products{
+        grid-template-columns:1fr;
+    }
+
+    .hero{
+        margin:10px;
+    }
+
+    .container{
+        padding:12px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+
+<header>
+
+<div class="top">
+
+<div class="logo">Sajgore</div>
+
+<div class="search">
+<input type="text" placeholder="Search for products...">
+<button>🔍 Search</button>
+</div>
+
+<div class="cart">
+🛒 Cart (<span id="cartCount">0</span>)
+</div>
+
+</div>
+
+<div class="nav">
+
+<div class="nav-inner">
+
+<a href="#">Home</a>
+<a href="#categories">Categories</a>
+<a href="#clothing">Clothing</a>
+<a href="#electronics">Electronics</a>
+<a href="#deals">Deals</a>
+<a href="#contact">Contact</a>
+
+</div>
+
+</div>
+
+</header>
+
+
+<!-- HERO -->
+
+<section class="hero">
+
+<h1>Shop Everything at <span>Sajgore</span></h1>
+
+<p>
+Fashion, clothing, lingerie, electronics and everyday products
+—all in one place.
+</p>
+
+<a href="#products" class="shop-btn">Shop Now →</a>
+
+</section>
+
+
+<div class="container">
+
+
+<!-- CATEGORIES -->
+
+<h2 class="title" id="categories">Popular Categories</h2>
+
+<div class="categories">
+
+<div class="category">
+<div class="icon">👕</div>
+<h3>T-Shirts</h3>
+</div>
+
+<div class="category">
+<div class="icon">👔</div>
+<h3>Polo Shirts</h3>
+</div>
+
+<div class="category">
+<div class="icon">👙</div>
+<h3>Bra</h3>
+</div>
+
+<div class="category">
+<div class="icon">🩲</div>
+<h3>Panties</h3>
+</div>
+
+<div class="category">
+<div class="icon">👗</div>
+<h3>Fashion</h3>
+</div>
+
+<div class="category">
+<div class="icon">🔌</div>
+<h3>Electronics</h3>
+</div>
+
+<div class="category">
+<div class="icon">👟</div>
+<h3>Shoes</h3>
+</div>
+
+<div class="category">
+<div class="icon">👜</div>
+<h3>Bags</h3>
+</div>
+
+</div>
+
+
+<!-- FLASH SALE -->
+
+<h2 class="title" id="deals">🔥 Flash Sale</h2>
+
+<div class="products" id="products">
+
+
+<div class="product">
+
+<div class="product-img">👕</div>
+
+<div class="product-info">
+
+<h3>Premium Cotton T-Shirt</h3>
+
+<div class="rating">★★★★★</div>
+
+<span class="price">৳499</span>
+<span class="old-price">৳799</span>
+
+<button class="buy" onclick="addCart('Premium Cotton T-Shirt')">
+Add to Cart
+</button>
+
+</div>
+</div>
+
+
+<div class="product">
+
+<div class="product-img">👔</div>
+
+<div class="product-info">
+
+<h3>Classic Polo Shirt</h3>
+
+<div class="rating">★★★★★</div>
+
+<span class="price">৳699</span>
+<span class="old-price">৳999</span>
+
+<button class="buy" onclick="addCart('Classic Polo Shirt')">
+Add to Cart
+</button>
+
+</div>
+</div>
+
+
+<div class="product">
+
+<div class="product-img">👙</div>
+
+<div class="product-info">
+
+<h3>Comfort Bra</h3>
+
+<div class="rating">★★★★☆</div>
+
+<span class="price">৳599</span>
+<span class="old-price">৳850</span>
+
+<button class="buy" onclick="addCart('Comfort Bra')">
+Add to Cart
+</button>
+
+</div>
+</div>
+
+
+<div class="product">
+
+<div class="product-img">🩲</div>
+
+<div class="product-info">
+
+<h3>Women's Panty</h3>
+
+<div class="rating">★★★★★</div>
+
+<span class="price">৳299</span>
+<span class="old-price">৳450</span>
+
+<button class="buy" onclick="addCart('Women Panty')">
+Add to Cart
+</button>
+
+</div>
+</div>
+
+
+</div>
+
+
+<!-- CLOTHING -->
+
+<h2 class="title" id="clothing">👕 Clothing Collection</h2>
+
+<div class="products">
+
+<div class="product">
+<div class="product-img">👕</div>
+<div class="product-info">
+<h3>Men's T-Shirt</h3>
+<div class="rating">★★★★★</div>
+<span class="price">৳550</span>
+<button class="buy" onclick="addCart('Mens T-Shirt')">Add to Cart</button>
+</div>
+</div>
+
+<div class="product">
+<div class="product-img">👔</div>
+<div class="product-info">
+<h3>Men's Polo Shirt</h3>
+<div class="rating">★★★★★</div>
+<span class="price">৳750</span>
+<button class="buy" onclick="addCart('Mens Polo Shirt')">Add to Cart</button>
+</div>
+</div>
+
+<div class="product">
+<div class="product-img">👗</div>
+<div class="product-info">
+<h3>Women's Fashion Dress</h3>
+<div class="rating">★★★★☆</div>
+<span class="price">৳1,199</span>
+<button class="buy" onclick="addCart('Womens Fashion Dress')">Add to Cart</button>
+</div>
+</div>
+
+<div class="product">
+<div class="product-img">🧥</div>
+<div class="product-info">
+<h3>Casual Jacket</h3>
+<div class="rating">★★★★★</div>
+<span class="price">৳1,499</span>
+<button class="buy" onclick="addCart('Casual Jacket')">Add to Cart</button>
+</div>
+</div>
+
+</div>
+
+
+<!-- ELECTRONICS -->
+
+<h2 class="title" id="electronics">🔌 Electronics</h2>
+
+<div class="products">
+
+<div class="product">
+<div class="product-img">🎧</div>
+<div class="product-info">
+<h3>Wireless Headphone</h3>
+<div class="rating">★★★★★</div>
+<span class="price">৳1,299</span>
+<button class="buy" onclick="addCart('Wireless Headphone')">Add to Cart</button>
+</div>
+</div>
+
+<div class="product">
+<div class="product-img">🔌</div>
+<div class="product-info">
+<h3>Fast Charger</h3>
+<div class="rating">★★★★☆</div>
+<span class="price">৳599</span>
+<button class="buy" onclick="addCart('Fast Charger')">Add to Cart</button>
+</div>
+</div>
+
+<div class="product">
+<div class="product-img">⌚</div>
+<div class="product-info">
+<h3>Smart Watch</h3>
+<div class="rating">★★★★★</div>
+<span class="price">৳1,999</span>
+<button class="buy" onclick="addCart('Smart Watch')">Add to Cart</button>
+</div>
+</div>
+
+<div class="product">
+<div class="product-img">🔊</div>
+<div class="product-info">
+<h3>Bluetooth Speaker</h3>
+<div class="rating">★★★★★</div>
+<span class="price">৳899</span>
+<button class="buy" onclick="addCart('Bluetooth Speaker')">Add to Cart</button>
+</div>
+</div>
+
+</div>
+
+
+<!-- FEATURES -->
+
+<div class="features">
+
+<div class="feature">
+<div>🚚</div>
+<h3>Fast Delivery</h3>
+<p>Delivery across Bangladesh</p>
+</div>
+
+<div class="feature">
+<div>💵</div>
+<h3>Cash on Delivery</h3>
+<p>Pay when you receive</p>
+</div>
+
+<div class="feature">
+<div>🔒</div>
+<h3>Secure Shopping</h3>
+<p>Safe & trusted shopping</p>
+</div>
+
+<div class="feature">
+<div>📞</div>
+<h3>Customer Support</h3>
+<p>We're here to help</p>
+</div>
+
+</div>
+
+</div>
+
+
+<!-- FOOTER -->
+
+<footer id="contact">
+
+<div class="footer-inner">
+
+<div>
+<h3>Sajgore</h3>
+<p>Your everyday online shopping destination.</p>
+</div>
+
+<div>
+<h3>Customer Service</h3>
+<p>Contact Us</p>
+<p>Delivery Information</p>
+<p>Return Policy</p>
+</div>
+
+<div>
+<h3>Contact</h3>
+<p>📱 +880 1XXXXXXXXX</p>
+<p>📧 support@sajgore.com</p>
+<p>📍 Bangladesh</p>
+</div>
+
+</div>
+
+<div class="copy">
+© 2026 Sajgore. All Rights Reserved.
+</div>
+
+</footer>
+
+
+<script>
+
+let cartCount = 0;
+
+function addCart(product){
+
+    cartCount++;
+
+    document.getElementById("cartCount").innerText = cartCount;
+
+    alert(product + " added to cart!");
+}
+
+</script>
+
+</body>
+</html>
+<div class="product">
+
+    <div class="product-img">👕</div>
+
+    <div class="product-info">
+
+        <h3>Men's T-Shirt</h3>
+
+        <p>
+            100% cotton comfortable men's T-shirt.
+        </p>
+
+        <p><strong>Color:</strong> Black</p>
+
+        <p><strong>Size:</strong> M, L, XL</p>
+
+        <div class="rating">★★★★★</div>
+
+        <span class="price">৳99</span>
+        <span class="old-price">৳799</span>
+
+        <button class="buy" onclick="addCart('Men\\'s T-Shirt')">
+            Add to Cart
+        </button>
+
+    </div>
+
+
+
+
+
