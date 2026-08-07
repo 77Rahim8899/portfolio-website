@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Abdur Rahim | Garment Technologist</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #0f172a;
+            color: #e2e8f0;
+            line-height: 1.6;
+        }
+
+        header {
+            background: #020617;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid #1e293b;
+        }
+
+        nav {
+            max-width: 1100px;
+            margin: auto;
+            padding: 18px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: #38bdf8;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 25px;
+        }
+
+        nav a {
+            color: #cbd5e1;
+            text-decoration: none;
+            transition: 0.3s;
+        }
+
+        nav a:hover {
+            color: #38bdf8;
+        }
+
+        section {
+            max-width: 1100px;
+            margin: auto;
+            padding: 90px 20px;
+        }
+
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            padding-top: 120px;
+        }
+
+        .hero h1 {
+            font-size: 55px;
+            margin-bottom: 15px;
+        }
+
+        .hero h1 span {
+            color: #38bdf8;
+        }
+
+        .hero h2 {
+            font-size: 25px;
+            color: #94a3b8;
+            margin-bottom: 20px;
+        }
+
+        .hero p {
+            max-width: 700px;
+            margin: auto;
+            color: #cbd5e1;
+        }
+
+        .btn {
+            display: inline-block;
+            margin-top: 30px;
+            padding: 13px 25px;
+            background: #38bdf8;
+            color: #020617;
+            text-decoration: none;
+            border-radius: 8px;
+            font-weight: bold;
+        }
+
+        .btn:hover {
+            background: #7dd3fc;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 35px;
+            margin-bottom: 50px;
+            color: #38bdf8;
+        }
+
+        .about {
+            background: #111827;
+            border-radius: 15px;
+            padding: 35px;
+        }
+
+        .about p {
+            color: #cbd5e1;
+            margin-bottom: 15px;
+        }
+
+        .skills {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+        }
+
+        .skill-card {
+            background: #1e293b;
+            padding: 25px;
+            border-radius: 12px;
+            border: 1px solid #334155;
+        }
+
+        .skill-card h3 {
+            color: #38bdf8;
+            margin-bottom: 10px;
+        }
+
+        .experience {
+            display: grid;
+            gap: 20px;
+        }
+
+        .job {
+            background: #111827;
+            padding: 25px;
+            border-left: 4px solid #38bdf8;
+            border-radius: 8px;
+        }
+
+        .job h3 {
+            color: #38bdf8;
+        }
+
+        .job h4 {
+            color: #f8fafc;
+            margin: 5px 0;
+        }
+
+        .job p {
+            color: #94a3b8;
+        }
+
+        .services {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .service {
+            background: #1e293b;
+            padding: 30px;
+            border-radius: 12px;
+            text-align: center;
+        }
+
+        .service h3 {
+            color: #38bdf8;
+            margin-bottom: 10px;
+        }
+
+        .contact {
+            text-align: center;
+            background: #111827;
+            border-radius: 15px;
+            padding: 50px 20px;
+        }
+
+        .contact p {
+            margin: 10px 0;
+            color: #cbd5e1;
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px;
+            background: #020617;
+            color: #64748b;
+        }
+
+        @media (max-width: 700px) {
+            nav ul {
+                display: none;
+            }
+
+            .hero h1 {
+                font-size: 38px;
+            }
+
+            .hero h2 {
+                font-size: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <nav>
+        <div class="logo">AR Portfolio</div>
+
+        <ul>
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#experience">Experience</a></li>
+            <li><a href="#services">Services</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+</header>
+
+
+<!-- HOME -->
+<section id="home" class="hero">
+    <div>
+        <h1>Hello, I'm <span>Abdur Rahim</span></h1>
+
+        <h2>Garment Technologist | Product Development | Quality</h2>
+
+        <p>
+            Experienced garment professional specializing in lingerie,
+            activewear, sportswear, knitwear, shapewear and product development.
+        </p>
+
+        <a href="#contact" class="btn">Contact Me</a>
+    </div>
+</section>
+
+
+<!-- ABOUT -->
+<section id="about">
+    <h2 class="section-title">About Me</h2>
+
+    <div class="about">
+        <p>
+            I am an experienced Garment Technologist with extensive experience
+            in product development, garment technology and quality management.
+        </p>
+
+        <p>
+            My expertise includes tech pack review, BOM, measurement charts,
+            pattern development, grading, fit evaluation, construction review,
+            sample development and quality improvement.
+        </p>
+
+        <p>
+            I have worked with different international brands and product
+            categories including lingerie, activewear, sportswear, knitwear,
+            swimwear and shapewear.
+        </p>
+    </div>
+</section>
+
+
+<!-- SKILLS -->
+<section id="skills">
+    <h2 class="section-title">My Skills</h2>
+
+    <div class="skills">
+
+        <div class="skill-card">
+            <h3>Garment Technology</h3>
+            <p>
+                Tech Pack, BOM, Measurement Chart, SMV,
+                Construction & Workmanship Review
+            </p>
+        </div>
+
+        <div class="skill-card">
+            <h3>Pattern & CAD</h3>
+            <p>
+                Pattern Review, Grading, Gerber, Lectra,
+                Illustrator, DXF & PDS
+            </p>
+        </div>
+
+        <div class="skill-card">
+            <h3>Product Development</h3>
+            <p>
+                Sample Development, Fit Evaluation,
+                Proto, Fit & PP Sample Follow-up
+            </p>
+        </div>
+
+        <div class="skill-card">
+            <h3>Quality Management</h3>
+            <p>
+                Inline, Pre-final & Final Inspection,
+                Root Cause Analysis and CAPA
+            </p>
+        </div>
+
+        <div class="skill-card">
+            <h3>Lingerie & Activewear</h3>
+            <p>
+                Bra, Brief, Shapewear, Sportswear,
+                Bonding, Molding and Seamless Technology
+            </p>
+        </div>
+
+        <div class="skill-card">
+            <h3>PLM & Development</h3>
+            <p>
+                Centric PLM, Fit Log, Development
+                Tracking and Technical Documentation
+            </p>
+        </div>
+
+    </div>
+</section>
+
+
+<!-- EXPERIENCE -->
+<section id="experience">
+    <h2 class="section-title">Professional Experience</h2>
+
+    <div class="experience">
+
+        <div class="job">
+            <h3>SQ GROUP</h3>
+            <h4>Assistant Manager – Quality / Garment Technology</h4>
+            <p>2023 – Present</p>
+            <p>
+                Product development, garment technology, quality monitoring,
+                fit evaluation and technical coordination.
+            </p>
+        </div>
+
+        <div class="job">
+            <h3>ZIVAMI INDIA</h3>
+            <h4>Senior Quality Technician</h4>
+            <p>2020 – 2023</p>
+            <p>
+                Knit, sportswear, activewear and lingerie product quality
+                and technical follow-up.
+            </p>
+        </div>
+
+        <div class="job">
+            <h3>SHANGHAI GLOBAL LLC</h3>
+            <h4>Senior Quality Technician</h4>
+            <p>2017 – 2020</p>
+            <p>
+                Knit, woven, activewear and lingerie quality management.
+            </p>
+        </div>
+
+        <div class="job">
+            <h3>Z&Z INTIMATE LTD</h3>
+            <h4>Quality Technician</h4>
+            <p>2016 – 2017</p>
+            <p>
+                Activewear, knitwear and lingerie quality control.
+            </p>
+        </div>
+
+        <div class="job">
+            <h3>NEW ERA FASHION LTD</h3>
+            <h4>QA In-Charge</h4>
+            <p>2011 – 2015</p>
+            <p>
+                Lingerie, woven and knit garment quality management.
+            </p>
+        </div>
+
+    </div>
+</section>
+
+
+<!-- SERVICES -->
+<section id="services">
+    <h2 class="section-title">My Services</h2>
+
+    <div class="services">
+
+        <div class="service">
+            <h3>Tech Pack</h3>
+            <p>
+                Professional garment tech pack preparation and technical review.
+            </p>
+        </div>
+
+        <div class="service">
+            <h3>Pattern Review</h3>
+            <p>
+                Pattern checking, measurement review and grading support.
+            </p>
+        </div>
+
+        <div class="service">
+            <h3>Fit Evaluation</h3>
+            <p>
+                Garment fitting, construction review and fit improvement.
+            </p>
+        </div>
+
+        <div class="service">
+            <h3>Quality Consulting</h3>
+            <p>
+                Quality improvement, root cause analysis and CAPA support.
+            </p>
+        </div>
+
+    </div>
+</section>
+
+
+<!-- CONTACT -->
+<section id="contact">
+    <h2 class="section-title">Contact Me</h2>
+
+    <div class="contact">
+
+        <p>
+            If you are looking for garment technology,
+            product development or quality support, feel free to contact me.
+        </p>
+
+        <p>
+            📧 Email: your-email@example.com
+        </p>
+
+        <p>
+            📱 Phone: +880 1XXXXXXXXX
+        </p>
+
+        <a href="mailto:your-email@example.com" class="btn">
+            Send Email
+        </a>
+
+    </div>
+</section>
+
+
+<footer>
+    <p>
+        © 2026 Abdur Rahim. All Rights Reserved.
+    </p>
+</footer>
+
+</body>
+</html>
